@@ -26,7 +26,7 @@ codec = { workspace = true }
 xcore = { workspace = true }
 # The Event Log and the registry are C interfaces, reached from one file,
 # src/system.rs (ADR-0050, amendment 2026-09-25).
-windows-sys = { version = "0.61", features = [
+windows-sys = { version = "0.101", features = [
     "Win32_Foundation",
     "Win32_Security",
     "Win32_System_EventLog",
