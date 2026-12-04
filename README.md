@@ -30,4 +30,4 @@ entry under `Xmip`, one under `.NET Runtime` — are ignored, and
 ## Verification
 
 The included workflow is manual-only and calls the versioned shared workflow at
-`IlleNilsson/.github@v1`.
+`xmip-io/.github@v1`.

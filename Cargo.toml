@@ -3,7 +3,7 @@ name = "xmip-core-audit-windows-event-log"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-audit-windows-event-log"
+repository = "https://github.com/xmip-io/xmip-core-audit-windows-event-log"
 description = "The Windows Event Log, Application, source Xmip: ADR-0062's operating system's log on Windows, which the program that runs hands its audit when audit cannot persist. A xmip-core-audit technology."
 publish.workspace = true
 
