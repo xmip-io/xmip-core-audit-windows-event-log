@@ -9,7 +9,7 @@ fallback rule writes through it. The rule — when, and the sentence that
 says why — is audit's; this crate writes the entry.
 
 An entry in the Application log, event 1000, under the source `Xmip`, the
-ABI header's `XMIP_EVENT_SOURCE`. Registering the source needs elevation
+C application binary interface (ABI) header's `XMIP_EVENT_SOURCE`. Registering the source needs elevation
 once — `Install-XmipPrerequisite -Install`, elevated, does it; until then
 an entry goes under `.NET Runtime`, whose event 1000 shows the text as
 given, and its first sentence says so. An entry is cut at 31,000
