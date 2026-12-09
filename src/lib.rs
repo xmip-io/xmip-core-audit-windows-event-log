@@ -19,6 +19,8 @@
 
 mod system;
 
+use std::borrow::Cow;
+
 use abi::operate::audit::{EVENT_SOURCE, EVENT_SOURCE_UNREGISTERED};
 use audit::AuditError;
 use audit::operating_system_log::OperatingSystemLog;
@@ -48,13 +50,20 @@ impl OperatingSystemLog for WindowsEventLog {
             Severity::Information => EVENTLOG_INFORMATION_TYPE,
         };
         let (source, entry) = if registered(EVENT_SOURCE) {
-            (EVENT_SOURCE, text.to_string())
+            (EVENT_SOURCE, Cow::Borrowed(text))
         } else {
-            (STAND_IN, format!("{EVENT_SOURCE_UNREGISTERED} {text}"))
+            (
+                STAND_IN,
+                Cow::Owned(format!("{EVENT_SOURCE_UNREGISTERED} {text}")),
+            )
         };
-        let entry: String = entry.chars().take(MOST).collect();
+        // The first MOST characters, cut where the next one starts.
+        let cut = entry
+            .char_indices()
+            .nth(MOST)
+            .map_or(entry.len(), |(at, _)| at);
 
-        report(source, kind, &entry)?;
+        report(source, kind, &entry[..cut])?;
         Ok(format!(
             "the Windows Event Log, Application, source {source}"
         ))
