@@ -33,9 +33,9 @@ windows-sys = { version = "0.101", features = [
     "Win32_System_Registry",
 ] }
 
-# The workspace's lints, whose unsafe_code is deny: the one file that calls
-# the Windows Event Log, src/system.rs, lowers it with its reason at the top
-# (ADR-0050, amendment 2026-09-25), and nothing else may. test/Unsafe.Test.ps1
-# holds the list.
+# The workspace's lints, unsafe_code at deny among them: the one file that
+# calls the Windows Event Log, src/system.rs, lowers it at its top with
+# `#![expect(unsafe_code, reason = "...")]` (ADR-0050, amendment
+# 2026-09-25), and nothing else may. test/Unsafe.Test.ps1 holds the list.
 [lints]
 workspace = true

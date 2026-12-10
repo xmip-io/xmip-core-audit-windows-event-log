@@ -5,7 +5,13 @@
 //! amendment 2026-09-25): the Event Log and the registry are C interfaces
 //! and are reached no other way. Every block says where its pointers come
 //! from, how long they live and who frees what they hand back.
-#![allow(unsafe_code)]
+//!
+//! The crate is empty off Windows (`#![cfg(windows)]` in `lib.rs`), so this
+//! file, and the expectation below, are compiled on Windows only.
+#![expect(
+    unsafe_code,
+    reason = "the Event Log and the registry are C interfaces (ADR-0050, amendment 2026-09-25)"
+)]
 
 use std::ptr;
 
@@ -111,10 +117,11 @@ fn wide(text: &str) -> Result<codec::wide::Wide, AuditError> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::assert_matches;
 
     #[test]
     fn text_crosses_as_nul_terminated_utf_16() {
         assert_eq!(wide("Xö").expect("wide").units(), [0x58, 0xf6, 0]);
-        assert!(wide("X\0ö").is_err(), "a NUL inside is refused");
+        assert_matches!(wide("X\0ö"), Err(_), "a NUL inside is refused");
     }
 }
